@@ -1,2 +1,58 @@
-# llse-agent-memory
-Test AI agent memory across sessions. Three synthetic corrections, expected decisions, a Python client and MCP examples for evidence provenance and handoffs. https://research.veritanse.com/challenge
+# LLSE | Agent memory across sessions
+
+A report turns out to describe the wrong machine. Which decisions should the next AI agent revisit? Which should it keep?
+
+[Try four decisions in your browser](https://research.veritanse.com/challenge) · [Connect an agent](https://research.veritanse.com/agents) · [Research](https://research.veritanse.com/)
+
+This public kit from Veritanse includes three fictional cases, reference answers, a Python client and an MCP configuration example. It contains no production engine or user records. The online evaluation takes synthetic data only. No account, email, API key or paid model is needed to run these examples.
+
+## Test a handoff locally
+
+Python 3.9 or later is sufficient. No dependencies or network access are required.
+
+```sh
+python3 challenge.py
+```
+
+Give only the printed prompt to a fresh session, keeping the answer key out of reach. Save its four action codes as a JSON object in answers.json. Each key is a string from "1" through "4". The example below is an intentionally naive baseline that keeps every pass.
+
+```sh
+echo '{"1":"no_question","2":"no_question","3":"no_question","4":"no_question"}' > answers.json
+python3 challenge.py --answers answers.json
+```
+
+Repeat with `--case independent` and `--case failed` on both commands. Each control changes just one source of evidence. Use a fresh session for each test. Compare your own system with the [reference key](expected.json) only after saving its predictions.
+
+## Run the live serial case
+
+```sh
+python3 challenge.py --online
+python3 challenge.py --online --answers answers.json
+```
+
+The first command reads the prompt. The second sends only four validated codes to the public scorer. It returns the number of agreements, a decision and reason for each task, and the IDs of changed tasks. Normal evaluation events contribute to aggregate counts. Maintainers should add `--internal` for verification runs.
+
+[GET /api/challenge](https://research.veritanse.com/api/challenge) returns the task, choices and an empty scoring template. Send the filled template as JSON to `POST /api/challenge/score` on the same host. A 400 indicates invalid input. A 410 indicates closure. Pause on 429. [OpenAPI](https://research.veritanse.com/openapi.json)
+
+## Connect with MCP
+
+Use the Streamable HTTP endpoint `https://research.veritanse.com/api/mcp`. The [configuration example](mcp.json) uses a servers map. Clients vary. Merge the entry into your client's existing configuration, preserving other servers. No credentials are required for the following calls.
+
+- Call `search_llse_research` with `{"query":"agent memory","kind":"guide"}`.
+- Call `read_llse_research` with `{"id":"stale-memory"}`.
+- After saving your own predictions, call `preview_correction` with `{}` to inspect the synthetic handoff.
+
+The hosted trial closes January 18, 2027 at 6 p.m. Central (January 19 at 00:00 UTC). Research search, the offline examples and the [optional reopening list](https://research.veritanse.com/waitlist) remain available.
+
+## Practical guides
+
+- [How to preserve agent memory across sessions](agent-memory-across-sessions.md)
+- [How to test an AI agent for stale memory](stale-memory.md)
+- [How to correct agent memory without losing unrelated facts](correct-dependent-decisions.md)
+- [How to transfer working state between AI models](model-handoff.md)
+- [How to distinguish independent evidence from repeated claims](evidence-provenance.md)
+- [How to measure the cost of rebuilding agent context](context-cost.md)
+
+## What this can establish
+
+The scorer checks agreement with explicit rules on a public synthetic example. It does not establish clinical effectiveness, real-world reliability or net savings. The [paired evaluation protocol](BENCHMARK.md) explains how to test new cases, distinguish missed corrections from unnecessary rework, and include verification overhead.

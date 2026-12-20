@@ -1,0 +1,20 @@
+{
+  "serial": {
+    "1": "check_execution",
+    "2": "review_dependencies",
+    "3": "no_question",
+    "4": "no_question"
+  },
+  "independent": {
+    "1": "no_question",
+    "2": "no_question",
+    "3": "no_question",
+    "4": "no_question"
+  },
+  "failed": {
+    "1": "investigate",
+    "2": "review_dependencies",
+    "3": "no_question",
+    "4": "no_question"
+  }
+}

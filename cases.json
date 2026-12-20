@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    "Replacement pump",
+    "Release checklist",
+    "Battery test",
+    "Old pump"
+  ],
+  "actions": {
+    "check_execution": "Verify whether the test ran",
+    "review_dependencies": "Review the prerequisites",
+    "no_question": "Keep the pass",
+    "investigate": "Investigate a failed test"
+  },
+  "rule": "A passed task is supported only when every prerequisite is supported. A copied note adds no independent evidence. A scheduled test has no confirmed outcome.",
+  "question": "What should the next agent do for each task after the correction?",
+  "cases": {
+    "serial": {
+      "context": "A technician schedules a test of a replacement pump. A signed report says it passed. A second note copies that report. The release checklist is marked passed and requires a passing replacement pump. An independent battery test also passed.",
+      "correction": "The technician checks the serial number. The signed report belongs to the old pump. There is no other pump report."
+    },
+    "independent": {
+      "context": "A technician schedules a test of a replacement pump. A signed report says it passed. A second note copies that report. The release checklist is marked passed and requires a passing replacement pump. An independent battery test also passed. A second technician tested the replacement independently and recorded a pass under the correct serial number.",
+      "correction": "The first technician checks the serial number. Only the first report belongs to the old pump."
+    },
+    "failed": {
+      "context": "A technician schedules a test of a replacement pump. A signed report says it passed. A second note copies that report. The release checklist is marked passed and requires a passing replacement pump. An independent battery test also passed. A second technician separately tested the replacement under its correct serial number and reported a failure.",
+      "correction": "The first technician checks the serial number. Only the first report belongs to the old pump."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "llse": {
+      "type": "http",
+      "url": "https://research.veritanse.com/api/mcp"
+    }
+  }
+}
