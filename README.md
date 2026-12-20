@@ -6,6 +6,20 @@ A report turns out to describe the wrong machine. Which decisions should the nex
 
 This public kit from Veritanse includes three fictional cases, reference answers, a Python client and an MCP configuration example. It contains no production engine or user records. The online evaluation takes synthetic data only. No account, email, API key or paid model is needed to run these examples.
 
+## Test agent memory after a correction
+
+[Read the evaluator skill](skills/test-agent-memory/SKILL.md) or install it in a separate evaluator project. It works with your own handoffs, with no account or hosted service. Keep the evaluator and the answer key outside the agent being tested.
+
+```sh
+npx skills@1.11.0 add drcpainmd/llse-agent-memory --skill test-agent-memory
+```
+
+Try asking the evaluator to compare a rolling summary with your current workflow. Can each successor recover a reassigned report, preserve an independent observation and revisit a dependent release decision?
+
+- [Integrate with Codex, Claude Code, LangGraph, OpenAI Agents SDK, Pydantic AI or CrewAI](INTEGRATIONS.md)
+- [Reproduce the obsolete-fact study and compare LLSE with a dictionary](STUDY.md) · Both selected the same evidence in all 74 conflict cases. The model scores come from the published archive.
+- [Read the launch-day discovery pilot](DISCOVERY.md) · Six unbranded searches found no project links.
+
 ## Test a handoff locally
 
 Python 3.9 or later is sufficient. No dependencies or network access are required.
