@@ -17,7 +17,7 @@ npx skills@1.11.0 add drcpainmd/llse-agent-memory --skill test-agent-memory
 Try asking the evaluator to compare a rolling summary with your current workflow. Can each successor recover a reassigned report, preserve an independent observation and revisit a dependent release decision?
 
 - [Integrate with Codex, Claude Code, LangGraph, OpenAI Agents SDK, Pydantic AI or CrewAI](INTEGRATIONS.md)
-- [Reproduce the obsolete-fact study and compare LLSE with a dictionary](STUDY.md) · Both selected the same evidence in all 74 conflict cases. The model scores come from the published archive.
+- [Reproduce the obsolete-fact study and compare LLSE with a dictionary](STUDY.md) · Both selected the same evidence in all 74 conflict cases. [See the fresh three-arm Qwen comparison](FRESH.md), reported separately from the archived answers.
 - [Read the launch-day discovery pilot](DISCOVERY.md) · Six unbranded searches found no project links.
 
 ## Test a handoff locally

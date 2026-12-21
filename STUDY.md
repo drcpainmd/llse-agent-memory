@@ -2,7 +2,7 @@
 
 **Result, 20 December 2026.** In 74 synthetic conflicts, LLSE Free and a small Python dictionary produced the same 74 corrected evidence sets. Dropping the oldest statement worked in 42. In this task a reliable rule for identifying the same fact did all the interesting work. The results give us no reason to prefer LLSE over the dictionary for this workload.
 
-This is a reproduction of the archived scoring and a new evidence-selection experiment. No fresh model answers are included. The two outcomes measure different things.
+This page covers the archived scores and a new evidence-selection experiment. [Fresh inference on both Qwen models](FRESH.md) is reported separately. The filtered prompt is the same for the two selectors.
 
 ## 1. Recount the published answers
 
@@ -51,12 +51,13 @@ The local trial engine source had SHA-256 `5090221cf363d78345ba468c934706272f4c4
 
 ## Optional fresh inference
 
-[rerun.py](rerun.py) prepares three arms per model. It reads pinned upstream prompt literals without running upstream code. It uses the original settings with a 2,048-token context, temperature 0, seed 42, output limit 64 and Qwen3 thinking off. The filtered arm uses only the four conflict statements as input to selection and sends the surviving three. Changes in prompt length and content both matter. Its output will be identical as input to the model for the dictionary and LLSE selectors on these cases, so a single filtered arm covers both.
+[rerun.py](rerun.py) prepares three arms per model. It reads pinned upstream prompt literals without running upstream code. It uses the original settings with a 2,048-token context, temperature 0, seed 42, output limit 64 and Qwen3 thinking off. The filtered arm uses only the four conflict statements as input to selection and sends the surviving three. Changes in prompt length and content both matter. The dictionary and LLSE selectors produce identical input for the model on these cases, so a single filtered arm covers both.
 
 With both model tags already installed on a local Ollama server, the following **runs 444 model calls**. Omit the flag for a dry run. Use a new output path. No remote provider, model download, automatic retry or public trial call is configured.
 
 ```sh
 python3 rerun.py Memory_Conflict --run-local fresh.jsonl
+python3 score_fresh.py Memory_Conflict fresh.jsonl
 ```
 
 The log includes model digests, runtime version, raw answers, per-row scores, elapsed time and available token counts. Model tags can move. Compare arms within the same fresh run, and report partial runs separately. Engine overhead and the cost of extracting replacement links would have to be measured before claiming savings.
