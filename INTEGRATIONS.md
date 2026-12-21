@@ -15,7 +15,7 @@ npx skills@1.11.0 add drcpainmd/llse-agent-memory --skill test-agent-memory -a c
 - **Codex** reads [project skills](https://developers.openai.com/codex/skills/) at `.agents/skills/test-agent-memory/SKILL.md`. In a new evaluator session ask `$test-agent-memory Prepare three isolated handoffs comparing my rolling summary with my usual memory workflow. Keep the key separate.`
 - **Claude Code** reads [project skills](https://code.claude.com/docs/en/skills) at `.claude/skills/test-agent-memory/SKILL.md`. Start a new evaluator session and ask `/test-agent-memory Grade the recorded decisions and their supporting sources separately. Mark missing costs unknown.`
 
-To pin the initial version, copy the [reviewed file at 846d02c](https://github.com/drcpainmd/llse-agent-memory/blob/846d02c4582cd44c78d1af9a6a88cc8709edaa3a/skills/test-agent-memory/SKILL.md) to the corresponding project path. Verify the SHA-256 digest `85ee1dfee845a419825414e56b7d83fd1e69364a9bad837394a16058a2c72636`. Both project paths were installed from public GitHub into an empty test project and matched these bytes. This checks installation only.
+For a manual install, copy the complete [skill file](skills/test-agent-memory/SKILL.md) to the corresponding project path. Keep the MIT notice at the bottom of the file. The SHA-256 digest for this revision is `c181737eb66e8578f5dff195a3c81b41fd7cccff3150a89358fc483fb17495c0`. For a reproducible evaluation, record the repository commit and the digest of the installed file.
 
 ## Python operator workflow
 

@@ -6,6 +6,8 @@ A report turns out to describe the wrong machine. Which decisions should the nex
 
 This public kit from Veritanse includes three fictional cases, reference answers, a Python client and an MCP configuration example. It contains no production engine or user records. The online evaluation takes synthetic data only. No account, email, API key or paid model is needed to run these examples.
 
+[MIT license and scope](#license-and-scope)
+
 ## Test agent memory after a correction
 
 [Read the evaluator skill](skills/test-agent-memory/SKILL.md) or install it in a separate evaluator project. It works with your own handoffs, with no account or hosted service. Keep the evaluator and the answer key outside the agent being tested.
@@ -36,6 +38,12 @@ python3 challenge.py --answers answers.json
 ```
 
 Repeat with `--case independent` and `--case failed` on both commands. Each control changes just one source of evidence. Use a fresh session for each test. Compare your own system with the [reference key](expected.json) only after saving its predictions.
+
+## Use the scorer in continuous integration
+
+Run `python3 challenge.py --case serial --answers answers.json --strict` to require all four decisions to match. A complete score still prints as JSON. Exit 0 means four correct decisions, exit 1 means a valid score below four, and exit 2 indicates an input, service or score validation error. A missing answer, a duplicate task ID or a missing answer file fails the check. Without `--strict`, a partial score still exits 0 for exploratory use. The flag also works with `--online` during the trial.
+
+Only the four actions are scored. Check supporting evidence separately. Run `python3 -m unittest -v test_challenge` offline to test the exit codes.
 
 ## Run the live serial case
 
@@ -70,3 +78,13 @@ The hosted trial closes January 18, 2027 at 6 p.m. Central (January 19 at 00:00 
 ## What this can establish
 
 The scorer checks agreement with explicit rules on a public synthetic example. It does not establish clinical effectiveness, real-world reliability or net savings. The [paired evaluation protocol](BENCHMARK.md) explains how to test new cases, distinguish missed corrections from unnecessary rework, and include verification overhead.
+
+## License and scope
+
+The [MIT License](LICENSE) covers our original evaluation code, the `test-agent-memory` skill, the synthetic handoff cases and answer key, configuration examples, and original documentation in this repository. You can adapt the evaluator, use it commercially and redistribute it. Include the copyright and permission notices in copies or substantial portions. The standalone skill carries the full notice.
+
+The grant covers only rights the contributors hold in those materials. The following are outside its scope.
+
+- **Result files.** `engine-receipts.jsonl` and `qwen-run.jsonl.gz` are published for inspection. This repository offers no MIT license for these files.
+- **Third-party materials.** External research, datasets, model weights, software dependencies and third-party content remain subject to their respective terms. See [the study](STUDY.md) for source attribution.
+- **LLSE services and branding.** The private engine and hosted service are separate from this kit. This license grants no service access or right to represent an endorsement by Veritanse.
