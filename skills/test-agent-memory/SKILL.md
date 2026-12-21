@@ -1,5 +1,6 @@
 ---
 name: test-agent-memory
+license: MIT
 description: Evaluate stale facts, corrections, evidence provenance and dependent decisions across AI agent handoffs. Use when comparing agent memory, summaries or retrieval after a session reset, or checking whether copied claims are counted twice.
 ---
 
@@ -49,3 +50,29 @@ Include checkpoint construction, correction, verification, tool calls and retrie
 ## Optional reference
 
 The [public LLSE examples](https://github.com/drcpainmd/llse-agent-memory) include an offline Python scorer. In a reviewed local checkout use `python3 challenge.py --case serial --answers answers.json` for A. Replace `serial` with `independent` or `failed` for B or C. The bundled prompts are single-turn controls. For a true handoff use the two stages above. Keep credentials, personal histories and private data out of the exercise. The [research library](https://research.veritanse.com/agents) lists current hosted availability. Prefer local scoring.
+
+## License
+
+```text
+MIT License
+
+Copyright (c) 2026 LLSE Agent Memory contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
